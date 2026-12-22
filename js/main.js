@@ -1,9 +1,9 @@
 /* =========================================================
    Davut Can Kızılkaya — Bilgisayar Mühendisi Portfolyo JS
+   (DOM-safe: zero innerHTML, strict CSP compatible)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* Otomatik Güncel Yıl */
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
@@ -15,20 +15,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = document.querySelectorAll("main section[id]");
 
   const handleScroll = () => {
-    if (window.scrollY > 20) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
-    }
-
+    navbar.classList.toggle("scrolled", window.scrollY > 20);
     let currentId = "anasayfa";
     sections.forEach((sec) => {
-      const top = sec.offsetTop - 130;
-      if (window.scrollY >= top) {
+      if (window.scrollY >= sec.offsetTop - 130) {
         currentId = sec.getAttribute("id");
       }
     });
-
     navLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
     });
@@ -46,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const isOpen = navMenu.classList.toggle("open");
       hamburger.setAttribute("aria-expanded", String(isOpen));
     });
-
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navMenu.classList.remove("open");
@@ -64,10 +56,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const filter = btn.dataset.skillFilter;
       skillBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-
       skillCards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("hidden", !match);
+        card.classList.toggle("hidden", !(filter === "all" || card.dataset.category === filter));
       });
     });
   });
@@ -81,15 +71,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const filter = btn.dataset.portfolioFilter;
       portfolioBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-
       projectCards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("hidden", !match);
+        card.classList.toggle("hidden", !(filter === "all" || card.dataset.category === filter));
       });
     });
   });
 
-  /* 5. Interactive Modal System */
+  /* 5. Interactive Modal System (100% DOM-Safe) */
   const modalBackdrop = document.getElementById("modalBackdrop");
   const modalClose = document.getElementById("modalClose");
   const modalBadge = document.getElementById("modalBadge");
@@ -101,176 +89,204 @@ document.addEventListener("DOMContentLoaded", () => {
       "yazilim-muhendisligi": {
         badge: "HİZMET DETAYI",
         title: "Yazılım Mühendisliği",
-        html: `
-          <p>Nesne yönelimli programlama (OOP) ve modüler yazılım mimarisi ilkeleriyle güvenilir, okunabilir ve kolay geliştirilebilir yazılım çözümleri üretiyorum.</p>
-          <ul class="modal-list">
-            <li>Temiz kod prensipleri, sınıf tasarımı ve katmanlı yapı</li>
-            <li>Problem analizi, gereksinim modelleme ve algoritma tasarımı</li>
-            <li>Uzun vadede bakımı kolay, ölçeklenebilir sistem geliştirme</li>
-          </ul>
-        `
+        paragraphs: [
+          "Nesne yönelimli programlama (OOP) ve modüler yazılım mimarisi ilkeleriyle güvenilir, okunabilir ve kolay geliştirilebilir yazılım çözümleri üretiyorum."
+        ],
+        bullets: [
+          "Temiz kod prensipleri, sınıf tasarımı ve katmanlı yapı",
+          "Problem analizi, gereksinim modelleme ve algoritma tasarımı",
+          "Uzun vadede bakımı kolay, ölçeklenebilir sistem geliştirme"
+        ]
       },
       "masaustu-uygulama": {
         badge: "HİZMET DETAYI",
         title: "Masaüstü Uygulama Geliştirme (C# / WinForms)",
-        html: `
-          <p>C# ve Windows Forms teknolojileriyle olay tabanlı mimariye sahip, işletmelerin günlük iş akışlarını kolaylaştıran masaüstü yazılımları geliştiriyorum.</p>
-          <ul class="modal-list">
-            <li>Restoran adisyon, stok ve kayıt takip sistemleri</li>
-            <li>Olay tabanlı (Event-Driven) ve OOP destekli form arayüzleri</li>
-            <li>Hızlı, kararlı ve sezgisel kullanıcı deneyimi</li>
-          </ul>
-        `
+        paragraphs: [
+          "C# ve Windows Forms teknolojileriyle olay tabanlı mimariye sahip, işletmelerin günlük iş akışlarını kolaylaştıran masaüstü yazılımları geliştiriyorum."
+        ],
+        bullets: [
+          "Restoran adisyon, stok ve kayıt takip sistemleri",
+          "Olay tabanlı (Event-Driven) ve OOP destekli form arayüzleri",
+          "Hızlı, kararlı ve sezgisel kullanıcı deneyimi"
+        ]
       },
       "sistem-algoritma": {
         badge: "HİZMET DETAYI",
         title: "Sistem & Algoritma Geliştirme (C / C++)",
-        html: `
-          <p>C ve C++ programlama dilleriyle performans odaklı algoritmalar, veri yapıları ve dosya tabanlı kalıcı veri yönetimi uygulamaları tasarlıyorum.</p>
-          <ul class="modal-list">
-            <li>Dosyalardan güvenli veri okuma, yazma ve güncelleme sistemleri</li>
-            <li>Veri yapıları ve bellek verimli algoritma tasarımları</li>
-            <li>Konsol ve çekirdek sistem araçları geliştirme</li>
-          </ul>
-        `
+        paragraphs: [
+          "C ve C++ programlama dilleriyle performans odaklı algoritmalar, veri yapıları ve dosya tabanlı kalıcı veri yönetimi uygulamaları tasarlıyorum."
+        ],
+        bullets: [
+          "Dosyalardan güvenli veri okuma, yazma ve güncelleme sistemleri",
+          "Veri yapıları ve bellek verimli algoritma tasarımları",
+          "Konsol ve çekirdek sistem araçları geliştirme"
+        ]
       },
       "yapay-zeka-veri": {
         badge: "HİZMET DETAYI",
         title: "Yapay Zeka & Veri Odaklı Çözümler",
-        html: `
-          <p>Python ekosistemi kullanarak veri odaklı yazılım projeleri, analitik betikler ve yapay zeka alanındaki güncel yaklaşımlar üzerine çözümler geliştiriyorum.</p>
-          <ul class="modal-list">
-            <li>Python ile veri işleme ve otomasyon uygulamaları</li>
-            <li>Veri saklama, sınıflandırma ve problem analizi</li>
-            <li>Yapay zeka tabanlı yeni nesil prototip çalışmaları</li>
-          </ul>
-        `
+        paragraphs: [
+          "Python ekosistemi kullanarak veri odaklı yazılım projeleri, analitik betikler ve yapay zeka alanındaki güncel yaklaşımlar üzerine çözümler geliştiriyorum."
+        ],
+        bullets: [
+          "Python ile veri işleme ve otomasyon uygulamaları",
+          "Veri saklama, sınıflandırma ve problem analizi",
+          "Yapay zeka tabanlı yeni nesil prototip çalışmaları"
+        ]
       },
       "web-gelistirme": {
         badge: "HİZMET DETAYI",
         title: "Web Geliştirme",
-        html: `
-          <p>HTML5, CSS3 ve modern web standartlarıyla tüm cihazlarla tam uyumlu, hızlı açılan ve sade kişisel veya kurumsal web siteleri hazırlıyorum.</p>
-          <ul class="modal-list">
-            <li>Semantik HTML5 ve erişilebilir yapı</li>
-            <li>Mobil öncelikli (responsive) CSS Grid / Flexbox tasarımı</li>
-            <li>Temiz ve yüksek performanslı statik/dinamik sayfalar</li>
-          </ul>
-        `
+        paragraphs: [
+          "HTML5, CSS3 ve modern web standartlarıyla tüm cihazlarla tam uyumlu, hızlı açılan ve sade kişisel veya kurumsal web siteleri hazırlıyorum."
+        ],
+        bullets: [
+          "Semantik HTML5 ve erişilebilir yapı",
+          "Mobil öncelikli (responsive) CSS Grid / Flexbox tasarımı",
+          "Temiz ve yüksek performanslı statik/dinamik sayfalar"
+        ]
       },
       "git-ekip": {
         badge: "HİZMET DETAYI",
         title: "Git & Ekip Geliştirme",
-        html: `
-          <p>Git ve GitHub tabanlı versiyon kontrol iş akışlarıyla düzenli kod geçmişi, işbirlikçi geliştirme ve disiplinli proje yönetimi sağlıyorum.</p>
-          <ul class="modal-list">
-            <li>Branch stratejileri, düzenli commit ve pull request süreçleri</li>
-            <li>Açık kaynak ve ekip içi dokümantasyon alışkanlığı</li>
-            <li>Takım çalışmasına uyumlu çevik iletişim</li>
-          </ul>
-        `
+        paragraphs: [
+          "Git ve GitHub tabanlı versiyon kontrol iş akışlarıyla düzenli kod geçmişi, işbirlikçi geliştirme ve disiplinli proje yönetimi sağlıyorum."
+        ],
+        bullets: [
+          "Branch stratejileri, düzenli commit ve pull request süreçleri",
+          "Açık kaynak ve ekip içi dokümantasyon alışkanlığı",
+          "Takım çalışmasına uyumlu çevik iletişim"
+        ]
       }
     },
     project: {
       p1: {
         badge: "MASAÜSTÜ & C#",
         title: "Restoran Adisyon Sistemi",
-        html: `
-          <p>C# ve Windows Forms kullanılarak masaüstü tabanlı restoran adisyon ve sipariş takip sistemi geliştirildi.</p>
-          <ul class="modal-list">
-            <li>Nesne yönelimli programlama (OOP) prensipleri uygulandı.</li>
-            <li>Olay tabanlı programlama (Event-Driven) yapısıyla hızlı sipariş ve hesap yönetimi sağlandı.</li>
-            <li>Teknolojiler: C#, Windows Forms, .NET.</li>
-          </ul>
-          <p style="margin-top:16px;"><a href="https://github.com/davutcankizilkaya" target="_blank" rel="noopener noreferrer" style="color:#E63946;font-weight:700;">GitHub Profilini İncele &rarr;</a></p>
-        `
+        paragraphs: [
+          "C# ve Windows Forms kullanılarak masaüstü tabanlı restoran adisyon ve sipariş takip sistemi geliştirildi."
+        ],
+        bullets: [
+          "Nesne yönelimli programlama (OOP) prensipleri uygulandı.",
+          "Olay tabanlı programlama (Event-Driven) yapısıyla hızlı sipariş ve hesap yönetimi sağlandı.",
+          "Teknolojiler: C#, Windows Forms, .NET."
+        ],
+        link: { text: "GitHub Profilini İncele →", href: "https://github.com/davutcankizilkaya" }
       },
       p2: {
         badge: "SİSTEM & C",
         title: "Öğrenci Bilgi Sistemi",
-        html: `
-          <p>C programlama dili ile geliştirilen, öğrenci bilgilerini ekleme, listeleme ve güncelleme işlemlerini gerçekleştiren dosya tabanlı yönetim uygulaması.</p>
-          <ul class="modal-list">
-            <li>Dosyalardan bilgi girişi ve kalıcı veri saklama konularında pratik deneyim kazanıldı.</li>
-            <li>Veri saklama, arama ve kayıt güncelleme akışları yapılandırıldı.</li>
-            <li>Teknoloji: C Programlama Dili.</li>
-          </ul>
-          <p style="margin-top:16px;"><a href="https://github.com/davutcankizilkaya" target="_blank" rel="noopener noreferrer" style="color:#E63946;font-weight:700;">GitHub Profilini İncele &rarr;</a></p>
-        `
+        paragraphs: [
+          "C programlama dili ile geliştirilen, öğrenci bilgilerini ekleme, listeleme ve güncelleme işlemlerini gerçekleştiren dosya tabanlı yönetim uygulaması."
+        ],
+        bullets: [
+          "Dosyalardan bilgi girişi ve kalıcı veri saklama konularında pratik deneyim kazanıldı.",
+          "Veri saklama, arama ve kayıt güncelleme akışları yapılandırıldı.",
+          "Teknoloji: C Programlama Dili."
+        ],
+        link: { text: "GitHub Profilini İncele →", href: "https://github.com/davutcankizilkaya" }
       },
       p3: {
         badge: "OOP & C#",
         title: "Nesne Dayalı Programlama Uygulamaları",
-        html: `
-          <p>C# dilinde sınıf tasarımı, kalıtım, kapsülleme ve çok biçimlilik gibi nesne yönelimli programlama kavramlarını içeren modüler kod örnekleri.</p>
-          <p style="margin-top:16px;"><a href="https://github.com/davutcankizilkaya/NesneDayaliProgramlama" target="_blank" rel="noopener noreferrer" style="color:#E63946;font-weight:700;">GitHub Deposunu Aç &rarr;</a></p>
-        `
+        paragraphs: [
+          "C# dilinde sınıf tasarımı, kalıtım, kapsülleme ve çok biçimlilik gibi nesne yönelimli programlama kavramlarını içeren modüler kod örnekleri."
+        ],
+        link: { text: "GitHub Deposunu Aç →", href: "https://github.com/davutcankizilkaya/NesneDayaliProgramlama" }
       },
       p4: {
         badge: "PYTHON & VERİ",
         title: "Python Çalışma & Algoritma Arşivi",
-        html: `
-          <p>Python üzerinde algoritma geliştirme, temel veri yapıları ve veri odaklı programlama pratiklerini içeren açık kaynak çalışma arşivi.</p>
-          <p style="margin-top:16px;"><a href="https://github.com/davutcankizilkaya/Python_Calisma" target="_blank" rel="noopener noreferrer" style="color:#E63946;font-weight:700;">GitHub Deposunu Aç &rarr;</a></p>
-        `
+        paragraphs: [
+          "Python üzerinde algoritma geliştirme, temel veri yapıları ve veri odaklı programlama pratiklerini içeren açık kaynak çalışma arşivi."
+        ],
+        link: { text: "GitHub Deposunu Aç →", href: "https://github.com/davutcankizilkaya/Python_Calisma" }
       },
       p5: {
         badge: "C++ & ALGORİTMA",
         title: "C++ Algoritma & Programlama Örnekleri",
-        html: `
-          <p>C++ diliyle geliştirilmiş algoritma çözümleri, nesne yönelimli örnekler ve sistem programlama pratikleri.</p>
-          <p style="margin-top:16px;"><a href="https://github.com/davutcankizilkaya/Cpp_ornekleri" target="_blank" rel="noopener noreferrer" style="color:#E63946;font-weight:700;">GitHub Deposunu Aç &rarr;</a></p>
-        `
+        paragraphs: [
+          "C++ diliyle geliştirilmiş algoritma çözümleri, nesne yönelimli örnekler ve sistem programlama pratikleri."
+        ],
+        link: { text: "GitHub Deposunu Aç →", href: "https://github.com/davutcankizilkaya/Cpp_ornekleri" }
       },
       p6: {
         badge: "WEB & ARAYÜZ",
         title: "HTML & CSS Web Arayüz Örnekleri",
-        html: `
-          <p>Semantik HTML5 ve modern CSS3 teknikleriyle geliştirilmiş duyarlı (responsive) web sayfası şablonları ve arayüz örnekleri.</p>
-          <p style="margin-top:16px;"><a href="https://github.com/davutcankizilkaya/HTML_ornekler" target="_blank" rel="noopener noreferrer" style="color:#E63946;font-weight:700;">GitHub Deposunu Aç &rarr;</a></p>
-        `
+        paragraphs: [
+          "Semantik HTML5 ve modern CSS3 teknikleriyle geliştirilmiş duyarlı (responsive) web sayfası şablonları ve arayüz örnekleri."
+        ],
+        link: { text: "GitHub Deposunu Aç →", href: "https://github.com/davutcankizilkaya/HTML_ornekler" }
       }
     },
     blog: {
       b1: {
         badge: "YAZILIM MÜHENDİSLİĞİ · 18 ARALIK 2026",
         title: "C# ve Windows Forms ile OOP Tabanlı Masaüstü Uygulama Tasarımı",
-        html: `
-          <p>Masaüstü uygulamaları geliştirirken tüm iş mantığını tek bir form dosyasına yazmak, proje büyüdükçe bakımı zorlaştırır. Nesne yönelimli programlama (OOP) bu karmaşayı önlemenin en etkili yoludur.</p>
-          <ul class="modal-list">
-            <li>Model sınıflarını (ör. Ürün, Masa, Sipariş) arayüz katmanından ayırın.</li>
-            <li>Olay (event) işleyicilerini kısa tutun ve iş kurallarını yardımcı servis sınıflarına taşıyın.</li>
-            <li>Kapsülleme (encapsulation) ile geçersiz veri girişlerini daha nesne oluşurken engelleyin.</li>
-          </ul>
-        `
+        paragraphs: [
+          "Masaüstü uygulamaları geliştirirken tüm iş mantığını tek bir form dosyasına yazmak, proje büyüdükçe bakımı zorlaştırır. Nesne yönelimli programlama (OOP) bu karmaşayı önlemenin en etkili yoludur."
+        ],
+        bullets: [
+          "Model sınıflarını (ör. Ürün, Masa, Sipariş) arayüz katmanından ayırın.",
+          "Olay (event) işleyicilerini kısa tutun ve iş kurallarını yardımcı servis sınıflarına taşıyın.",
+          "Kapsülleme (encapsulation) ile geçersiz veri girişlerini daha nesne oluşurken engelleyin."
+        ]
       },
       b2: {
         badge: "SİSTEM PROGRAMLAMA · 05 ARALIK 2026",
         title: "C Dilinde Dosya İşlemleri ve Güvenli Veri Saklama Yöntemleri",
-        html: `
-          <p>Öğrenci Bilgi Sistemi gibi dosya tabanlı C projelerinde verilerin bozulmadan saklanması ve güncellenmesi kritik önem taşır.</p>
-          <ul class="modal-list">
-            <li>Her <code>fopen</code> çağrısından sonra dosya işaretçisinin <code>NULL</code> olup olmadığını mutlaka kontrol edin.</li>
-            <li>Kayıt güncelleme işlemlerinde geçici dosya (temp file) yöntemiyle atomik yazma yaklaşımı kullanın.</li>
-            <li>İşlem sonunda <code>fclose</code> ile kaynakları serbest bırakmayı unutmayın.</li>
-          </ul>
-        `
+        paragraphs: [
+          "Öğrenci Bilgi Sistemi gibi dosya tabanlı C projelerinde verilerin bozulmadan saklanması ve güncellenmesi kritik önem taşır."
+        ],
+        bullets: [
+          "Her fopen çağrısından sonra dosya işaretçisinin NULL olup olmadığını mutlaka kontrol edin.",
+          "Kayıt güncelleme işlemlerinde geçici dosya (temp file) yöntemiyle atomik yazma yaklaşımı kullanın.",
+          "İşlem sonunda fclose ile kaynakları serbest bırakmayı unutmayın."
+        ]
       },
       b3: {
         badge: "YAPAY ZEKA & PYTHON · 22 KASIM 2026",
         title: "Python ile Veri Odaklı Yazılım Geliştirmeye Sağlam Başlangıç",
-        html: `
-          <p>Python, okunabilir sözdizimi ve güçlü kütüphane ekosistemi sayesinde veri odaklı projeler ve yapay zeka çalışmaları için ideal bir başlangıç dilidir.</p>
-          <p>Öncelikle temel veri yapıları (liste, sözlük, küme), dosya işleme ve fonksiyon tasarımında ustalaşmak; ardından veri analizi ve makine öğrenmesi araçlarına geçmeyi çok daha kolaylaştırır.</p>
-        `
+        paragraphs: [
+          "Python, okunabilir sözdizimi ve güçlü kütüphane ekosistemi sayesinde veri odaklı projeler ve yapay zeka çalışmaları için ideal bir başlangıç dilidir.",
+          "Öncelikle temel veri yapıları (liste, sözlük, küme), dosya işleme ve fonksiyon tasarımında ustalaşmak; ardından veri analizi ve makine öğrenmesi araçlarına geçmeyi çok daha kolaylaştırır."
+        ]
       }
     }
   };
 
-  const openModal = (badge, title, html) => {
-    modalBadge.textContent = badge;
-    modalTitle.textContent = title;
-    modalBody.innerHTML = html;
+  const openModal = (item) => {
+    modalBadge.textContent = item.badge;
+    modalTitle.textContent = item.title;
+    modalBody.replaceChildren();
+
+    (item.paragraphs || []).forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      modalBody.appendChild(p);
+    });
+
+    if (item.bullets && item.bullets.length > 0) {
+      const ul = document.createElement("ul");
+      ul.className = "modal-list";
+      item.bullets.forEach((b) => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+      modalBody.appendChild(ul);
+    }
+
+    if (item.link) {
+      const a = document.createElement("a");
+      a.className = "modal-ext-link";
+      a.href = item.link.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = item.link.text;
+      modalBody.appendChild(a);
+    }
+
     modalBackdrop.classList.add("open");
     modalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -286,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
     trigger.addEventListener("click", () => {
       const { modalType, modalId } = trigger.dataset;
       const item = modalData[modalType]?.[modalId];
-      if (item) openModal(item.badge, item.title, item.html);
+      if (item) openModal(item);
     });
   });
 
@@ -300,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* 6. Contact Form (Doğrulama + E-posta İstemcisi ile Gönderim) */
+  /* 6. Contact Form (Doğrulama + E-posta İstemcisi) */
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
 
@@ -311,9 +327,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const email = contactForm.email.value.trim();
       const service = contactForm.service.value;
       const message = contactForm.message.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!name || !email || !message) {
         formStatus.textContent = "Lütfen yıldızlı (*) zorunlu alanların tamamını doldurun.";
+        formStatus.className = "form-status error";
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        formStatus.textContent = "Lütfen geçerli bir e-posta adresi girin.";
         formStatus.className = "form-status error";
         return;
       }
