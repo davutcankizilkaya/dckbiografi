@@ -1,0 +1,17 @@
+{
+  "name": "Davut Can Kızılkaya — Bilgisayar Mühendisi",
+  "short_name": "DCK Biyografi",
+  "description": "Davut Can Kızılkaya resmi portfolyo, yazılım projeleri ve özgeçmiş sitesi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#23254f",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}
