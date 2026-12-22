@@ -976,6 +976,21 @@ ul {
   transition: width 0.8s ease;
 }
 
+.lvl-75 { width: 75%; }
+.lvl-70 { width: 70%; }
+.lvl-65 { width: 65%; }
+.h-28 { height: 28%; }
+.h-44 { height: 44%; }
+.h-58 { height: 58%; }
+.h-76 { height: 76%; }
+.h-95 { height: 95%; }
+.modal-ext-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--red);
+  font-weight: 700;
+}
+
 .tool-tags {
   display: flex;
   flex-wrap: wrap;
