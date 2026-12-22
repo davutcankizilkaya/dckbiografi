@@ -1,0 +1,4 @@
+Contact: mailto:davut.taha50@gmail.com
+Preferred-Languages: tr, en
+Canonical: https://dckbiografi.vercel.app/.well-known/security.txt
+Expires: 2027-12-22T23:59:59.000Z
